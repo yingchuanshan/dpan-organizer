@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D盘整理工具集 L99 - 发布与下载</title>
+<meta name="description" content="D盘整理工具集 L99 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行。">
+<style>
+  :root {
+    --bg: #f4f8fb;
+    --card: #ffffff;
+    --text: #17212b;
+    --muted: #5c6b78;
+    --line: #dfe9f0;
+    --brand: #0f7c8a;
+    --brand-deep: #0b5965;
+    --brand-soft: #e5f5f7;
+    --warn: #9b5a12;
+    --warn-bg: #fff6e8;
+    --shadow: 0 14px 40px rgba(15, 55, 75, .09);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 8% 0%, rgba(15,124,138,.15), transparent 34%),
+      radial-gradient(circle at 92% 8%, rgba(74,108,247,.12), transparent 32%),
+      var(--bg);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--brand-deep); }
+  code, .hash {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 56px 0 24px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--brand-deep); font-size: 13px; font-weight: 700;
+    letter-spacing: .06em; background: var(--brand-soft);
+    border: 1px solid #bfe3e8; border-radius: 999px; padding: 5px 12px;
+  }
+  h1 { margin: 16px 0 8px; font-size: clamp(32px, 5vw, 52px); line-height: 1.16; letter-spacing: -.03em; }
+  .lead { margin: 0; max-width: 760px; color: var(--muted); font-size: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+  .chip { background: rgba(255,255,255,.78); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #33424f; }
+  .hero-card {
+    margin-top: 28px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 22px; padding: 25px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center;
+  }
+  .hero-card h2 { margin: 0 0 6px; font-size: 21px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 12px; padding: 12px 18px; font-weight: 700; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 18px rgba(15,124,138,.25); }
+  .btn-primary:hover { box-shadow: 0 10px 24px rgba(15,124,138,.32); }
+  .btn-secondary { background: #fff; color: var(--text); border-color: var(--line); }
+  .btn-secondary:hover { border-color: #b8cfd9; }
+  .hash-box {
+    margin-top: 17px; padding: 14px 16px; border-radius: 14px; background: #f6fafc;
+    border: 1px dashed #c7dbe5; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
+  }
+  .hash-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .hash { word-break: break-all; font-size: 13px; color: #21313d; }
+  .copy { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 6px 11px; cursor: pointer; color: #344653; font: inherit; font-size: 13px; }
+  .copy:hover { border-color: #9cc9d1; color: var(--brand-deep); }
+  main { padding-bottom: 48px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 21px 22px; box-shadow: 0 8px 26px rgba(15,55,75,.045); }
+  .card.wide { grid-column: 1 / -1; }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul { margin: 0; padding-left: 20px; color: #33424f; font-size: 14px; }
+  .card li + li { margin-top: 6px; }
+  .notice { background: var(--warn-bg); border-color: #f0d6ad; }
+  .notice h3 { color: #7f480a; }
+  .notice p { color: var(--warn); }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .file-link { text-decoration: none; border: 1px solid var(--line); background: #f8fbfd; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+  .file-link:hover { border-color: #a8d0d7; background: #eff9fa; }
+  footer { padding: 0 0 44px; color: var(--muted); font-size: 13px; }
+  .foot { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  @media (max-width: 720px) {
+    header { padding-top: 36px; }
+    .hero-card { grid-template-columns: 1fr; }
+    .actions { justify-content: flex-start; }
+    .grid { grid-template-columns: 1fr; }
+    .card.wide { grid-column: auto; }
+    .btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Windows 本地工具 · L99 发布</div>
+    <h1>D盘整理工具集</h1>
+    <p class="lead">一个面向 Windows 10 / 11 的本地磁盘整理辅助工具：磁盘分类整理、Windows Update 缓存清理、已安装软件目录查看、下载目录整理与内存使用记录。作者免费发布，程序全程不联网。</p>
+    <div class="chips">
+      <span class="chip">版本 L99（1.0.0.99）</span>
+      <span class="chip">发布日期 2026-12-20</span>
+      <span class="chip">免费</span>
+      <span class="chip">零联网</span>
+      <span class="chip">本地运行</span>
+      <span class="chip">闭源 · 个人非商业使用</span>
+    </div>
+
+    <section class="hero-card" aria-label="下载区">
+      <div>
+        <h2>下载 D盘整理工具集 L99</h2>
+        <p class="meta">主程序 <strong>D盘整理工具集_L99.exe</strong> · 1,817,352 字节（约 1.73 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
+        <div class="hash-box">
+          <div>
+            <div class="hash-label">SHA-256（下载后请核对）</div>
+            <div class="hash" id="sha">1A78E7206C19CB57C8C8953C8ACEBABBC64F9F896C3312DE1D1A4A50B9ACCAA9</div>
+          </div>
+          <button class="copy" id="copyBtn" type="button">复制</button>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./D盘整理工具集_L99.exe" download>下载主程序</a>
+        <a class="btn btn-secondary" href="./发布说明_L99.txt" target="_blank" rel="noopener">发布说明</a>
+        <a class="btn btn-secondary" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grid" aria-label="发布内容">
+    <article class="card wide">
+      <h3>本次更新（L99）</h3>
+      <ul>
+        <li>修复启动器展开「使用前须知与免责声明」后，底部三个按钮（打开完整版、版权与许可、收起）上沿被正文框和滚动条压住的问题。</li>
+        <li>免责声明底部按钮现在单独占一条操作区，正文框停在按钮上方并留出间距；按钮固定在正文之上，窗口缩放、最小宽度和高 DPI 下都不会再被遮挡。</li>
+        <li>保留 L98 的内存监控「导出摘要」便捷方式，以及 L97 的整理下载夹预览 / 撤销、标题栏管理员重开、整套卸载脚本等功能。</li>
+      </ul>
+      <div class="files">
+        <a class="file-link" href="./D盘整理工具集_L99.exe" download>D盘整理工具集_L99.exe</a>
+        <a class="file-link" href="./发布说明_L99.txt" target="_blank" rel="noopener">发布说明_L99.txt</a>
+        <a class="file-link" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>首次使用</h3>
+      <ul>
+        <li>双击 <strong>D盘整理工具集_L99.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
+        <li>先阅读首次使用须知；D盘归类、C盘归位默认勾选「演练模式」，确认清单后再正式执行。</li>
+        <li>重要资料请先备份；删除操作进入回收站，搬移操作可在软件内点「撤销上次整理」。</li>
+      </ul>
+    </article>
+
+    <article class="card notice">
+      <h3>关于安全软件提示</h3>
+      <p>本工具会创建目录链接、计划任务，并在你主动操作时修改页面文件，行为类似系统维护工具，个别安全软件可能误报。</p>
+      <ul>
+        <li>请只从作者发布的渠道下载，并核对上面的 SHA-256。</li>
+        <li>若当前版本尚未做商业代码签名，Windows 可能显示「未知发布者」；这不代表文件一定有问题，但请务必核对哈希与来源。</li>
+        <li>遇到拦截时，请先确认文件哈希与来源，再选择放行或加入信任；不确定就不要运行。</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>反馈与隐私</h3>
+      <ul>
+        <li>全程不联网：不收集、不上传文件或个人信息；设置和记录只保存在本机。</li>
+        <li>启动器「反馈问题」只在本机生成 txt 并复制到剪贴板，请通过你获取本工具的发布页、群聊或作者账号发给作者。</li>
+        <li>作者不会索要账号密码、验证码，也不会要求远程控制或向陌生账户转账。</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>停止使用与清理</h3>
+      <ul>
+        <li>先撤销搬移 / 还原回收站文件。</li>
+        <li>需要一次性清理本工具时，运行解压目录 <code>内存监控\卸载整理工具集.cmd</code>：会先把记录备份到桌面，再删本机目录和计划任务，保留数据盘目录。</li>
+        <li>只想停内存监控可运行「卸载内存监控.cmd」；改过页面文件的先恢复原设置。</li>
+      </ul>
+    </article>
+
+    <article class="card wide">
+      <h3>版权与打赏</h3>
+      <p>闭源软件，著作权归作者所有，仅授权个人非商业使用；禁止转售、破解、去署名、二次打包。功能全部免费，打赏自愿，不是购买软件或商业授权。</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>D盘整理工具集 L99 · 发布页</span>
+    <span>仅提供发布目录原始 3 个文件，不包含源码、私钥或旧版程序。</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var hash = document.getElementById('sha');
+    if (!btn || !hash) return;
+    btn.addEventListener('click', function () {
+      var text = hash.textContent.trim();
+      var done = function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = '复制'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
+    });
+  })();
+</script>
+</body>
+</html>
