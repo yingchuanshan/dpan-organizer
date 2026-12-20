@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D盘整理工具集 L100 - 发布与下载</title>
+<title>D盘整理工具集 L104 - 发布与下载</title>
 <meta name="author" content="樱川山">
-<meta name="description" content="D盘整理工具集 L100 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行。">
+<meta name="description" content="D盘整理工具集 L104 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行。">
 <style>
   :root {
     --bg: #f4f8fb;
@@ -103,11 +103,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Windows 本地工具 · L100 发布</div>
+    <div class="eyebrow">Windows 本地工具 · L104 发布</div>
     <h1>D盘整理工具集</h1>
     <p class="lead">一个面向 Windows 10 / 11 的本地磁盘整理辅助工具：磁盘分类整理、Windows Update 缓存清理、已安装软件目录查看、下载目录整理与内存使用记录。作者免费发布，程序全程不联网。</p>
     <div class="chips">
-      <span class="chip">版本 L100（1.0.0.100）</span>
+      <span class="chip">版本 L104（1.0.0.104）</span>
       <span class="chip">作者 樱川山</span>
       <span class="chip">发布日期 2026-12-20</span>
       <span class="chip">免费</span>
@@ -119,19 +119,19 @@
 
     <section class="hero-card" aria-label="下载区">
       <div>
-        <h2>下载 D盘整理工具集 L100</h2>
-        <p class="meta">主程序 <strong>D盘整理工具集_L100.exe</strong> · 1,821,960 字节（约 1.74 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
+        <h2>下载 D盘整理工具集 L104</h2>
+        <p class="meta">主程序 <strong>D盘整理工具集_L104.exe</strong> · 1,826,056 字节（约 1.74 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
         <div class="hash-box">
           <div>
             <div class="hash-label">SHA-256（下载后请核对）</div>
-            <div class="hash" id="sha">3043E14B4F97F27297E063E6671D51D3B9732011CC2FD93D58A9CBDEF355F11B</div>
+            <div class="hash" id="sha">3382757E59925CCC2C555AB18FEC980FEE13ECE547E34C3EE0CE0043AEE876D1</div>
           </div>
           <button class="copy" id="copyBtn" type="button">复制</button>
         </div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="./D盘整理工具集_L100.exe" download>下载主程序</a>
-        <a class="btn btn-secondary" href="./发布说明_L100.txt" target="_blank" rel="noopener">发布说明</a>
+        <a class="btn btn-primary" href="./D盘整理工具集_L104.exe" download>下载主程序</a>
+        <a class="btn btn-secondary" href="./发布说明_L104.txt" target="_blank" rel="noopener">发布说明</a>
         <a class="btn btn-secondary" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
       </div>
     </section>
@@ -141,17 +141,16 @@
 <main class="wrap">
   <section class="grid" aria-label="发布内容">
     <article class="card wide">
-      <h3>本次更新（L100）</h3>
+      <h3>本次更新（L104）</h3>
       <ul>
-        <li>修复 125% / 150% 缩放下 D盘归类、C盘归位、装软件部分按钮和勾选项文字被裁切的问题：按钮、复选框、右上角命名按钮按实际字宽自适应，说明区按真实行距计算高度。</li>
-        <li>窗口位置记忆跨缩放不再套用旧尺寸：winpos 增加 DPI 标记；系统缩放变化时只保留窗口位置，宽高回到当前缩放默认值，五个工具统一处理。</li>
-        <li>只有 C 盘时的单盘回退与提示：启动器数据盘按钮显示「未找到（点此选择）」，选择框排除 C 盘并给出分盘/接盘指引；各工具提示找不到数据盘，C盘归位阻止正式归位。</li>
-        <li>内存监控记录框按窗口宽度自动换行并去掉底部横向滚动条；赞助「作者的话」在 150% 等大缩放下按正文实际高度自动加高窗口。</li>
-        <li>发布预检与文档统一为「未签名直发」口径；保留 L99 免责声明按钮独立操作区修复，以及 L98 导出摘要、L97 下载夹预览/撤销等全部功能。</li>
+        <li>内存监控：修复窗口拖到最窄（1050px）时右侧提示「需管理员，会提示重开」压到「应用这个设置」按钮上的重叠；提示文字按右侧剩余空间自适应宽度并保留省略号兜底，默认和拉宽时仍贴右，应用按钮继续与「刷新数据」同列同宽。</li>
+        <li>装软件：中文名/英文名输入框与提示标签统一对齐到预览框、主按钮的右边缘，去掉原先比下方控件多缩进 25px 的不一致；中英文两列仍按可用宽度均分。</li>
+        <li>内存监控顶部说明行与状态行随窗口宽度拉伸并开启省略号，窄窗口或长文案不裁切。</li>
+        <li>保留 L103 的装软件/整理下载夹/内存监控窗口 125% / 150% 缩放右侧空白修复（首排按钮均分整行、记录框铺满），以及 L102 启动器卡片白条修复、L101 最终确认与下载夹快捷入口、一键发布流水线、L100 缩放与单盘回退等全部优化；发布口径继续沿用「未签名直发」。</li>
       </ul>
       <div class="files">
-        <a class="file-link" href="./D盘整理工具集_L100.exe" download>D盘整理工具集_L100.exe</a>
-        <a class="file-link" href="./发布说明_L100.txt" target="_blank" rel="noopener">发布说明_L100.txt</a>
+        <a class="file-link" href="./D盘整理工具集_L104.exe" download>D盘整理工具集_L104.exe</a>
+        <a class="file-link" href="./发布说明_L104.txt" target="_blank" rel="noopener">发布说明_L104.txt</a>
         <a class="file-link" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
       </div>
     </article>
@@ -159,15 +158,15 @@
     <article class="card">
       <h3>首次使用</h3>
       <ul>
-        <li>双击 <strong>D盘整理工具集_L100.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
-        <li>先阅读首次使用须知；D盘归类、C盘归位默认勾选「演练模式」，确认清单后再正式执行。</li>
+        <li>双击 <strong>D盘整理工具集_L104.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
+        <li>先阅读首次使用须知；D盘归类、C盘归位默认勾选「演练模式」，确认清单后再正式执行；取消演练后开始前还会再弹出一次最终确认。</li>
         <li>重要资料请先备份；删除操作进入回收站，搬移操作可在软件内点「撤销上次整理」。</li>
       </ul>
     </article>
 
     <article class="card notice wide">
       <h3>未签名说明与首次运行提示</h3>
-      <p>当前 L100 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希，再决定是否运行。</p>
+      <p>当前 L104 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希，再决定是否运行。</p>
       <ol>
         <li><strong>先核对 SHA-256：</strong>用页面顶部的值核对下载到的 exe；不一致就不要运行。</li>
         <li><strong>遇到 SmartScreen 提示：</strong>确认哈希一致后，点「更多信息」→「仍要运行」。如果不确定来源，直接关闭窗口。</li>
@@ -203,7 +202,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 樱川山 · D盘整理工具集 L100 · 发布页</span>
+    <span>© 2026 樱川山 · D盘整理工具集 L104 · 发布页</span>
     <span>仅提供发布目录原始 3 个文件，不包含源码、私钥或旧版程序。</span>
   </div>
 </footer>
