@@ -79,7 +79,7 @@
   .card h3 { margin: 0 0 10px; font-size: 18px; }
   .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
   .card p:last-child { margin-bottom: 0; }
-  .card ul { margin: 0; padding-left: 20px; color: #33424f; font-size: 14px; }
+  .card ul, .card ol { margin: 0; padding-left: 20px; color: #33424f; font-size: 14px; }
   .card li + li { margin-top: 6px; }
   .notice { background: var(--warn-bg); border-color: #f0d6ad; }
   .notice h3 { color: #7f480a; }
@@ -111,6 +111,7 @@
       <span class="chip">免费</span>
       <span class="chip">零联网</span>
       <span class="chip">本地运行</span>
+      <span class="chip">未做商业签名</span>
       <span class="chip">闭源 · 个人非商业使用</span>
     </div>
 
@@ -160,14 +161,15 @@
       </ul>
     </article>
 
-    <article class="card notice">
-      <h3>关于安全软件提示</h3>
+    <article class="card notice wide">
+      <h3>未签名说明与首次运行提示</h3>
+      <p>当前 L99 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希，再决定是否运行。</p>
+      <ol>
+        <li><strong>先核对 SHA-256：</strong>用页面顶部的值核对下载到的 exe；不一致就不要运行。</li>
+        <li><strong>遇到 SmartScreen 提示：</strong>确认哈希一致后，点「更多信息」→「仍要运行」。如果不确定来源，直接关闭窗口。</li>
+        <li><strong>遇到杀毒软件拦截：</strong>确认来源和哈希后再选择信任或放行；不确定就不要运行。</li>
+      </ol>
       <p>本工具会创建目录链接、计划任务，并在你主动操作时修改页面文件，行为类似系统维护工具，个别安全软件可能误报。</p>
-      <ul>
-        <li>请只从作者发布的渠道下载，并核对上面的 SHA-256。</li>
-        <li>若当前版本尚未做商业代码签名，Windows 可能显示「未知发布者」；这不代表文件一定有问题，但请务必核对哈希与来源。</li>
-        <li>遇到拦截时，请先确认文件哈希与来源，再选择放行或加入信任；不确定就不要运行。</li>
-      </ul>
     </article>
 
     <article class="card">
