@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D盘整理工具集 L99 - 发布与下载</title>
-<meta name="description" content="D盘整理工具集 L99 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行。">
+<title>D盘整理工具集 L100 - 发布与下载</title>
+<meta name="description" content="D盘整理工具集 L100 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行。">
 <style>
   :root {
     --bg: #f4f8fb;
@@ -102,11 +102,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Windows 本地工具 · L99 发布</div>
+    <div class="eyebrow">Windows 本地工具 · L100 发布</div>
     <h1>D盘整理工具集</h1>
     <p class="lead">一个面向 Windows 10 / 11 的本地磁盘整理辅助工具：磁盘分类整理、Windows Update 缓存清理、已安装软件目录查看、下载目录整理与内存使用记录。作者免费发布，程序全程不联网。</p>
     <div class="chips">
-      <span class="chip">版本 L99（1.0.0.99）</span>
+      <span class="chip">版本 L100（1.0.0.100）</span>
       <span class="chip">发布日期 2026-12-20</span>
       <span class="chip">免费</span>
       <span class="chip">零联网</span>
@@ -117,19 +117,19 @@
 
     <section class="hero-card" aria-label="下载区">
       <div>
-        <h2>下载 D盘整理工具集 L99</h2>
-        <p class="meta">主程序 <strong>D盘整理工具集_L99.exe</strong> · 1,817,352 字节（约 1.73 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
+        <h2>下载 D盘整理工具集 L100</h2>
+        <p class="meta">主程序 <strong>D盘整理工具集_L100.exe</strong> · 1,821,960 字节（约 1.74 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
         <div class="hash-box">
           <div>
             <div class="hash-label">SHA-256（下载后请核对）</div>
-            <div class="hash" id="sha">1A78E7206C19CB57C8C8953C8ACEBABBC64F9F896C3312DE1D1A4A50B9ACCAA9</div>
+            <div class="hash" id="sha">5A2FA7666B084BCBF0731AEB2D6EA7DD0D855031BEC17D88FE6739068D94ED4B</div>
           </div>
           <button class="copy" id="copyBtn" type="button">复制</button>
         </div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="./D盘整理工具集_L99.exe" download>下载主程序</a>
-        <a class="btn btn-secondary" href="./发布说明_L99.txt" target="_blank" rel="noopener">发布说明</a>
+        <a class="btn btn-primary" href="./D盘整理工具集_L100.exe" download>下载主程序</a>
+        <a class="btn btn-secondary" href="./发布说明_L100.txt" target="_blank" rel="noopener">发布说明</a>
         <a class="btn btn-secondary" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
       </div>
     </section>
@@ -139,15 +139,17 @@
 <main class="wrap">
   <section class="grid" aria-label="发布内容">
     <article class="card wide">
-      <h3>本次更新（L99）</h3>
+      <h3>本次更新（L100）</h3>
       <ul>
-        <li>修复启动器展开「使用前须知与免责声明」后，底部三个按钮（打开完整版、版权与许可、收起）上沿被正文框和滚动条压住的问题。</li>
-        <li>免责声明底部按钮现在单独占一条操作区，正文框停在按钮上方并留出间距；按钮固定在正文之上，窗口缩放、最小宽度和高 DPI 下都不会再被遮挡。</li>
-        <li>保留 L98 的内存监控「导出摘要」便捷方式，以及 L97 的整理下载夹预览 / 撤销、标题栏管理员重开、整套卸载脚本等功能。</li>
+        <li>修复 125% / 150% 缩放下 D盘归类、C盘归位、装软件部分按钮和勾选项文字被裁切的问题：按钮、复选框、右上角命名按钮按实际字宽自适应，说明区按真实行距计算高度。</li>
+        <li>窗口位置记忆跨缩放不再套用旧尺寸：winpos 增加 DPI 标记；系统缩放变化时只保留窗口位置，宽高回到当前缩放默认值，五个工具统一处理。</li>
+        <li>只有 C 盘时的单盘回退与提示：启动器数据盘按钮显示「未找到（点此选择）」，选择框排除 C 盘并给出分盘/接盘指引；各工具提示找不到数据盘，C盘归位阻止正式归位。</li>
+        <li>内存监控记录框按窗口宽度自动换行并去掉底部横向滚动条；赞助「作者的话」在 150% 等大缩放下按正文实际高度自动加高窗口。</li>
+        <li>发布预检与文档统一为「未签名直发」口径；保留 L99 免责声明按钮独立操作区修复，以及 L98 导出摘要、L97 下载夹预览/撤销等全部功能。</li>
       </ul>
       <div class="files">
-        <a class="file-link" href="./D盘整理工具集_L99.exe" download>D盘整理工具集_L99.exe</a>
-        <a class="file-link" href="./发布说明_L99.txt" target="_blank" rel="noopener">发布说明_L99.txt</a>
+        <a class="file-link" href="./D盘整理工具集_L100.exe" download>D盘整理工具集_L100.exe</a>
+        <a class="file-link" href="./发布说明_L100.txt" target="_blank" rel="noopener">发布说明_L100.txt</a>
         <a class="file-link" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
       </div>
     </article>
@@ -155,7 +157,7 @@
     <article class="card">
       <h3>首次使用</h3>
       <ul>
-        <li>双击 <strong>D盘整理工具集_L99.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
+        <li>双击 <strong>D盘整理工具集_L100.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
         <li>先阅读首次使用须知；D盘归类、C盘归位默认勾选「演练模式」，确认清单后再正式执行。</li>
         <li>重要资料请先备份；删除操作进入回收站，搬移操作可在软件内点「撤销上次整理」。</li>
       </ul>
@@ -163,7 +165,7 @@
 
     <article class="card notice wide">
       <h3>未签名说明与首次运行提示</h3>
-      <p>当前 L99 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希，再决定是否运行。</p>
+      <p>当前 L100 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希，再决定是否运行。</p>
       <ol>
         <li><strong>先核对 SHA-256：</strong>用页面顶部的值核对下载到的 exe；不一致就不要运行。</li>
         <li><strong>遇到 SmartScreen 提示：</strong>确认哈希一致后，点「更多信息」→「仍要运行」。如果不确定来源，直接关闭窗口。</li>
@@ -199,7 +201,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>D盘整理工具集 L99 · 发布页</span>
+    <span>D盘整理工具集 L100 · 发布页</span>
     <span>仅提供发布目录原始 3 个文件，不包含源码、私钥或旧版程序。</span>
   </div>
 </footer>
