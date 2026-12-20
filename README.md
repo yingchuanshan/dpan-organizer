@@ -6,7 +6,7 @@ Windows 10 / 11 本地磁盘整理辅助工具，免费、零联网。
 
 ## 发布页与下载
 
-https://thffhj.github.io/dpan-organizer/
+https://yingchuanshan.github.io/dpan-organizer/
 
 ## 发布文件
 
