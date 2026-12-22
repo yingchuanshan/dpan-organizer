@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D盘整理工具集 L114 - 发布与下载</title>
+<title>D盘整理工具集 L115 - 发布与下载</title>
 <meta name="author" content="樱川山">
-<meta name="description" content="D盘整理工具集 L114 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行；新增启动器版本与 SHA-256 校验入口、六个程序全面自检发布校验段、SHA256SUMS.txt 自动比对与 certutil 核对命令，保留 125% 记录框底部留白修复、底部中间联系与卸载入口、主页一键卸载与 txt 自动换行阅读。">
+<meta name="description" content="D盘整理工具集 L115 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行；主页底部按钮统一为两行四列等宽等距网格并按功能重排，联系作者加入公开邮箱 YingChuanShan@foxmail.com；保留版本与 SHA-256 校验入口、125% 记录框底部留白修复、内置自动换行阅读与主页一键卸载。">
 <style>
   :root {
     --bg: #f4f8fb;
@@ -105,11 +105,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Windows 本地工具 · L114 发布</div>
+    <div class="eyebrow">Windows 本地工具 · L115 发布</div>
     <h1>D盘整理工具集</h1>
     <p class="lead">一个面向 Windows 10 / 11 的本地磁盘整理辅助工具集：D盘归类、C盘归位、装软件、整理下载夹和内存监控五个独立工具，加一个统一启动器。作者免费发布，程序全程不联网。</p>
     <div class="chips">
-      <span class="chip">版本 L114（1.0.0.114）</span>
+      <span class="chip">版本 L115（1.0.0.115）</span>
       <span class="chip">作者 樱川山</span>
       <span class="chip">发布日期 2026-12-22</span>
       <span class="chip">免费</span>
@@ -121,20 +121,20 @@
 
     <section class="hero-card" aria-label="下载区">
       <div>
-        <h2>下载 D盘整理工具集 L114</h2>
-        <p class="meta">主程序 <strong>D盘整理工具集_L114.exe</strong> · 1,875,208 字节（约 1.79 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
+        <h2>下载 D盘整理工具集 L115</h2>
+        <p class="meta">主程序 <strong>D盘整理工具集_L115.exe</strong> · 1,875,720 字节（约 1.79 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
         <div class="hash-box">
           <div>
             <div class="hash-label">SHA-256（下载后请核对）</div>
-            <div class="hash" id="sha">0166AF648C0A0D56BA3C0EFE1DE21A6BCC8C51A37DCEBA3850A316F77ECD760F</div>
+            <div class="hash" id="sha">F762678A8E204B75FF7FDDB7E8CD041B2EBA3FE9149AFF7054BEC3FEF62A51E6</div>
           </div>
           <button class="copy" id="copyBtn" type="button">复制</button>
         </div>
-        <div class="verify-tip"><strong>怎么核对：</strong>下载后在命令提示符运行 <code>certutil -hashfile "D盘整理工具集_L114.exe" SHA256</code>；也可以打开启动器，点左下角「查看 SHA-256」；或在各工具【全面自检】末尾的「[发布校验]」段查看当前程序 SHA-256 与本地 SHA256SUMS.txt 比对结果。</div>
+        <div class="verify-tip"><strong>怎么核对：</strong>下载后在命令提示符运行 <code>certutil -hashfile "D盘整理工具集_L115.exe" SHA256</code>；也可以打开启动器，点左下角「查看 SHA-256」；或在各工具【全面自检】末尾的「[发布校验]」段查看当前程序 SHA-256 与本地 SHA256SUMS.txt 比对结果。</div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="./D盘整理工具集_L114.exe" download>下载主程序</a>
-        <a class="btn btn-secondary" href="./发布说明_L114.txt" target="_blank" rel="noopener">发布说明</a>
+        <a class="btn btn-primary" href="./D盘整理工具集_L115.exe" download>下载主程序</a>
+        <a class="btn btn-secondary" href="./发布说明_L115.txt" target="_blank" rel="noopener">发布说明</a>
         <a class="btn btn-secondary" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
       </div>
     </section>
@@ -144,19 +144,18 @@
 <main class="wrap">
   <section class="grid" aria-label="发布内容">
     <article class="card wide">
-      <h3>本次更新（L114）</h3>
+      <h3>本次更新（L115）</h3>
       <ul>
-        <li><strong>启动器新增「版本与 SHA-256 校验」入口：</strong>主页左下角版本行改为「版本 1.0.0.114 ｜ 副本 ... ｜ 本机 ... ｜ 查看 SHA-256」，点击打开内置只读窗口，实时显示当前版本、程序路径、文件大小、运行时计算的 SHA-256、整包签名（RSA-SHA256）状态、同目录 SHA256SUMS.txt 比对结果、发布页地址和 certutil 核对命令，并提供「复制 SHA-256」按钮；全程只在本机计算/显示，不联网，不做每次启动强制弹窗。</li>
-        <li><strong>六个程序的【全面自检】新增「[发布校验]」段：</strong>启动器在自检末尾显示 [8] 版本与 SHA-256 校验（含整包签名是否通过）；装软件、整理下载夹、D盘归类、C盘归位、内存监控在全面自检末尾显示当前版本、文件大小、自身 SHA-256、内层工具签名说明和本地 SHA256SUMS.txt 比对结果；若发现本地 SHA256SUMS.txt 与当前文件不一致，会计入自检问题并提醒从发布页重新下载。</li>
-        <li><strong>共享校验实现：</strong>新增 src/ReleaseVerify.cs，统一计算运行时 SHA-256、文件大小、SHA256SUMS.txt 解析比对、自检段与校验窗口文案，编译 s0~s5 时一并编入；发布页、发布说明模板与使用说明同步补充 SHA-256、复制按钮、certutil 命令和核对提醒。</li>
-        <li><strong>保留 L113 的 125% 记录框底部留白修复：</strong>装软件窗口 FitBody 继续按宿主真实可用高度计算记录框高度，空间不足时收缩到可用高度并保留与左侧一致的底部留白，不再按 grpPreview.Height / 112f 二次放大最小高度，125% 缩放下记录框底边不越界、不被窗体裁切。</li>
-        <li><strong>底部中间联系/卸载按钮竖排对齐：</strong>主页底部中间空位改为上下竖排【联系作者】与【卸载工具集】，分别对齐右侧第一行与第二行按钮，宽度与右侧按钮一致（S(132)）、高度相同；【卸载工具集】改用与右侧相同的普通页脚按钮样式（不再使用红色警示）；较窄窗口放不下时自动回到右上角主题切换按钮左侧，任意宽度不重叠、不越界，日夜切换与缩放实时重算；右下两行三列、左侧说明区与版权行保持不重叠。txt 说明继续用内置只读 WrappedTextForm 自动换行窗口打开，随包 9 个 txt 保持两格缩进与整行不超过 68 个半角列；联系作者窗口、主页一键卸载与安全边界（备份记录和设置到桌面、不删除或搬回已整理/迁移文件、不破坏 C 盘目录链接、撤销按钮随卸载消失）全部保留。</li>
-        <li><strong>保留 L109/L108/L107/L106/L105 及全部历史优化：</strong>拖拽预览先用窗体底色抹掉旧边框，再把 <strong>1:1 原尺寸</strong>快照贴齐目标左上角、新增区域底色补齐 + 2px 蓝框，消除内层蓝线与左/上拖拽跳动；分层快照预览窗、WS_EX_COMPOSITED 整窗合成、最大化还原修复、撤销边界修订、最窄 1050px 提示修复、卡片白条修复、最终确认与下载夹快捷入口、缩放与单盘回退等继续保留。</li>
-        <li><strong>回归、视频与发布同步：</strong>新增 L114Harness 校验共享源码、启动器版本入口与校验窗口、六个程序自检接入、发布页/说明/模板/哈希同步，保留 L113Harness、L112Harness 及全部历史回归；全量回归、成品自检、125% 截图、教学视频与发布说明同步更新到 L114，发布口径继续沿用「未签名直发」。</li>
+        <li><strong>底部按钮统一为两行四列等宽等距网格：</strong>主页底部 8 个按钮按功能成列重新排序——第 1 列【联系作者】/【卸载工具集】，第 2 列【检查更新】/【数据盘】，第 3 列【打开工具目录】/【版权与许可】，第 4 列【反馈问题】/【请我喝杯咖啡】；统一 S(132)×S(30)、列距 S(8)、行距 S(6)、右边距 S(24)，修复原先左列单独居中导致列间距不一致的问题，保留【联系作者】/【卸载工具集】上下竖排与普通页脚按钮样式（不再使用红色警示）；较窄窗口下这两个按钮自动回到右上角主题切换按钮左侧，右下六按钮保持两行三列等宽等距。</li>
+        <li><strong>联系作者加入公开邮箱：</strong>联系作者窗口、复制联系信息与按钮提示加入 <strong>YingChuanShan@foxmail.com</strong>，保留作者发布页、GitHub 仓库、反馈路径和「不索要密码/验证码/不要求远程控制或转账」安全提醒；窗口只在本机显示并复制，不自动打开网页或上传内容。随包说明、免责声明、版权许可、赞助与打赏、内存监控说明、卸载脚本与发布说明同步更新。</li>
+        <li><strong>保留 L114 版本与 SHA-256 校验入口：</strong>启动器主页左下角版本行可点击打开「版本与 SHA-256 校验」窗口，实时显示当前版本、程序路径、文件大小、运行时计算的 SHA-256、整包签名（RSA-SHA256）状态、同目录 SHA256SUMS.txt 比对结果、发布页地址与 <code>certutil -hashfile</code> 核对命令，并提供「复制 SHA-256」按钮；六个程序【全面自检】继续提供「[发布校验]」段。</li>
+        <li><strong>保留 L113 的 125% 记录框底部留白修复：</strong>装软件窗口 FitBody 继续按宿主真实可用高度计算记录框高度，125% 缩放下记录框底部不越界、不被窗体裁切。</li>
+        <li><strong>保留全部历史优化：</strong>拖拽预览内层蓝线修复（先抹掉旧边框，再以 <strong>1:1 原尺寸</strong>快照贴齐左上角、新增区域底色补齐 + 2px 蓝框）、WrappedTextForm 只读自动换行窗口、主页一键卸载安全边界、WS_EX_COMPOSITED 整窗合成及 L106 及之前全部改进继续保留。</li>
+        <li><strong>回归与发布同步：</strong>更新 L112Harness 的两行四列网格/窄窗回退/作者邮箱断言，以及 L110Harness、L113Harness、L114Harness 的版本与文档同步校验；全量回归、成品自检、125% 截图与发布说明同步到 L115，发布口径继续沿用「未签名直发」。</li>
       </ul>
       <div class="files">
-        <a class="file-link" href="./D盘整理工具集_L114.exe" download>D盘整理工具集_L114.exe</a>
-        <a class="file-link" href="./发布说明_L114.txt" target="_blank" rel="noopener">发布说明_L114.txt</a>
+        <a class="file-link" href="./D盘整理工具集_L115.exe" download>D盘整理工具集_L115.exe</a>
+        <a class="file-link" href="./发布说明_L115.txt" target="_blank" rel="noopener">发布说明_L115.txt</a>
         <a class="file-link" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
       </div>
     </article>
@@ -164,7 +163,7 @@
     <article class="card">
       <h3>首次使用</h3>
       <ul>
-        <li>双击 <strong>D盘整理工具集_L114.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
+        <li>双击 <strong>D盘整理工具集_L115.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
         <li>先阅读首次使用须知；D盘归类、C盘归位默认勾选「演练模式」，确认清单后再正式执行；取消演练后开始前还会再弹出一次最终确认。</li>
         <li>重要资料请先备份；删除操作进入回收站，搬移操作可在软件内点「撤销上次整理」（只回滚对应工具自己的最近一批搬移）。</li>
       </ul>
@@ -172,9 +171,9 @@
 
     <article class="card notice wide">
       <h3>未签名说明与首次运行提示</h3>
-      <p>当前 L114 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希（页面顶部 SHA-256、启动器「查看 SHA-256」、各工具【全面自检】的「[发布校验]」段），再决定是否运行。</p>
+      <p>当前 L115 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希（页面顶部 SHA-256、启动器「查看 SHA-256」、各工具【全面自检】的「[发布校验]」段），再决定是否运行。</p>
       <ol>
-        <li><strong>先核对 SHA-256：</strong>用页面顶部展示的 SHA-256 或同版本 SHA256SUMS.txt 核对下载到的 exe，可在命令提示符运行 <code>certutil -hashfile "D盘整理工具集_L114.exe" SHA256</code> 复算，或在启动器左下角点「查看 SHA-256」、各工具【全面自检】的「[发布校验]」段查看；不一致就不要运行。</li>
+        <li><strong>先核对 SHA-256：</strong>用页面顶部展示的 SHA-256 或同版本 SHA256SUMS.txt 核对下载到的 exe，可在命令提示符运行 <code>certutil -hashfile "D盘整理工具集_L115.exe" SHA256</code> 复算，或在启动器左下角点「查看 SHA-256」、各工具【全面自检】的「[发布校验]」段查看；不一致就不要运行。</li>
         <li><strong>遇到 SmartScreen 提示：</strong>确认哈希一致后，点「更多信息」→「仍要运行」。如果不确定来源，直接关闭窗口。</li>
         <li><strong>遇到杀毒软件拦截：</strong>确认来源和哈希后再选择信任或放行；不确定就不要运行。</li>
       </ol>
@@ -185,7 +184,7 @@
       <h3>反馈与隐私</h3>
       <ul>
         <li>全程不联网：不收集、不上传文件或个人信息；设置和记录只保存在本机。</li>
-        <li>启动器「反馈问题」只在本机生成 txt 并复制到剪贴板，请通过你获取本工具的发布页、群聊或作者账号发给作者。</li>
+        <li>启动器「反馈问题」只在本机生成 txt 并复制到剪贴板，请通过你获取本工具的发布页、作者邮箱 <strong>YingChuanShan@foxmail.com</strong>、群聊或作者账号发给作者。</li>
         <li>作者不会索要账号密码、验证码，也不会要求远程控制或向陌生账户转账。</li>
       </ul>
     </article>
@@ -195,7 +194,7 @@
       <ul>
         <li><strong>先说结论：</strong>卸载工具集不会删除，也不会搬回已经整理或迁移的文件；数据盘上的软件和归档仍在整理后的位置，C 盘留下的目录链接继续有效，照常可以打开和使用。只有工具内的「撤销上次整理」按钮会随卸载消失。</li>
         <li><strong>想把项目恢复原状：</strong>建议在卸载前到 D盘归类 / C盘归位 / 整理下载夹 点各自的「撤销上次整理」；删进回收站的文件到 Windows 回收站按原位置还原。</li>
-        <li><strong>一次性清理本工具：</strong>打开启动器，点主页底部中间空位的【卸载工具集】按钮（窗口较窄时自动回到右上角主题切换按钮左侧），按提示确认后输入 Windows 管理员确认（UAC）：会先把搬移记录、整理下载夹记录、内存记录和窗口位置/字号等设置备份到桌面（附「卸载说明.txt」），再删本机目录和计划任务；不删除、也不搬回数据盘目录，也不破坏 C 盘目录链接。备用通道为运行解压目录 <code>内存监控\卸载整理工具集.cmd</code>（右键以管理员身份运行）。重装同版本工具并还原备份记录后仍可继续撤销，或按记录手动恢复。</li>
+        <li><strong>一次性清理本工具：</strong>打开启动器，点主页底部按钮区的【卸载工具集】按钮（窗口较窄时自动回到右上角主题切换按钮左侧），按提示确认后输入 Windows 管理员确认（UAC）：会先把搬移记录、整理下载夹记录、内存记录和窗口位置/字号等设置备份到桌面（附「卸载说明.txt」），再删本机目录和计划任务；不删除、也不搬回数据盘目录，也不破坏 C 盘目录链接。备用通道为运行解压目录 <code>内存监控\卸载整理工具集.cmd</code>（右键以管理员身份运行）。重装同版本工具并还原备份记录后仍可继续撤销，或按记录手动恢复。</li>
         <li>只想停内存监控可运行「卸载内存监控.cmd」；改过页面文件的先恢复原设置。</li>
       </ul>
     </article>
@@ -209,7 +208,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 樱川山 · D盘整理工具集 L114 · 发布页</span>
+    <span>© 2026 樱川山 · D盘整理工具集 L115 · 发布页</span>
     <span>仅提供发布目录原始 3 个文件，不包含源码、私钥或旧版程序。</span>
   </div>
 </footer>
