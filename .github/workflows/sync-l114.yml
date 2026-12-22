@@ -6,6 +6,10 @@ on:
       - '.github/workflows/sync-l114.yml'
   workflow_dispatch:
 
+concurrency:
+  group: sync-l114
+  cancel-in-progress: true
+
 permissions:
   contents: write
   pages: write
@@ -21,11 +25,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/l114
-          curl -fsSL "https://aka.doubaocdn.com/s/UUomecr1ab" -o "/tmp/l114/D盘整理工具集_L114.exe"
-          curl -fsSL "https://aka.doubaocdn.com/s/yVCRsGlOiA" -o "/tmp/l114/index.html"
-          curl -fsSL "https://aka.doubaocdn.com/s/wcY8qzWFxZ" -o "/tmp/l114/README.md"
-          curl -fsSL "https://aka.doubaocdn.com/s/z5kHHN9ZJy" -o "/tmp/l114/SHA256SUMS.txt"
-          curl -fsSL "https://aka.doubaocdn.com/s/nlKqiFKohM" -o "/tmp/l114/发布说明_L114.txt"
+          echo "download exe"
+          curl -4 -fsSL --connect-timeout 15 --max-time 120 --retry 2 "https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/027fe5be64c34f8b89af98f48447cbcf~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222192732CF89158A6BDF22CD3724&rrcfp=935dee89&x-expires=1798546472&x-signature=OKW0WZH%2BG5rEOx78q2oipEWZXpI%3D" -o "/tmp/l114/D盘整理工具集_L114.exe"
+          echo "download index"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/53e6e3092d224472b26d8c0a569eca4d~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222192732CF89158A6BDF22CD3724&rrcfp=935dee89&x-expires=1798546472&x-signature=BOS8XYZFufcDLzks4yqFHLZrBNI%3D" -o "/tmp/l114/index.html"
+          echo "download readme"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/1f1d57af704c4798ad0368925a8c20c2~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222192732CF89158A6BDF22CD3724&rrcfp=935dee89&x-expires=1798546472&x-signature=ztoSElzURXqvCJQ6t%2FJ0lrkaAzg%3D" -o "/tmp/l114/README.md"
+          echo "download sums"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/1dffbaf8b70d4b1d9bfe9304b6c6fe07~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222192732CF89158A6BDF22CD3724&rrcfp=935dee89&x-expires=1798546472&x-signature=aVzWFBxaZhZzhzv5iSNn69a0mkE%3D" -o "/tmp/l114/SHA256SUMS.txt"
+          echo "download notes"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/34b9b06a7f824d2fbe576a2fd592d04f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222192732CF89158A6BDF22CD3724&rrcfp=935dee89&x-expires=1798546472&x-signature=jKIvWshiBYp6SSpqOr6ttK18cwQ%3D" -o "/tmp/l114/发布说明_L114.txt"
           ls -l /tmp/l114
 
       - name: Verify SHA-256
