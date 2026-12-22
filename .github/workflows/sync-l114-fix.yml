@@ -1,0 +1,70 @@
+name: sync-l114-fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-l114-fix.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-l114-fix
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download L114 files
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/l114
+          echo "download exe"
+          curl -4 -fsSL --connect-timeout 15 --max-time 120 --retry 2 "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/5e77d0a84da54f2d874c2e728dfffe01~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=xzbqfSV0xZUrHq4mu4yeW5ZisKk%3D" -o "/tmp/l114/D盘整理工具集_L114.exe"
+          echo "download index"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/363b8de35d6e487b8f4374c3917324d5~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=Q31lYFRIWhe399N1OG0VZ2MOlW4%3D" -o "/tmp/l114/index.html"
+          echo "download readme"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/7267ae5c3fbf4fbc8dab7067c426aa9b~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=XthIyksyYRSIy%2BwUbQGPmft3vwM%3D" -o "/tmp/l114/README.md"
+          echo "download sums"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/441446ffb60940ffa3de12d525645653~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=HaR0qAz9HjkZ%2FP%2BU6LM3b3qMhLc%3D" -o "/tmp/l114/SHA256SUMS.txt"
+          echo "download notes"
+          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/fcb75ab5ab03458ba73afc6b41489413~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=GTf7Gr116N%2BnaR4KQy9l3Ljq3XU%3D" -o "/tmp/l114/发布说明_L114.txt"
+          ls -l /tmp/l114
+
+      - name: Verify SHA-256
+        run: |
+          set -euo pipefail
+          cd /tmp/l114
+          cat > expected.sha256 <<'EOF'
+          0166AF648C0A0D56BA3C0EFE1DE21A6BCC8C51A37DCEBA3850A316F77ECD760F  D盘整理工具集_L114.exe
+          D0AFA76F398173549A1EB78718B98DB351275177437B191881828262BFD3243A  index.html
+          67DA0DF433AAA2BBBC261A981D0FF73C5C5A2623DCB90F2B19E3FD5CF2F9728D  README.md
+          BDA9A697AF38C84AC99C96A3818B855FA4F5A1837139988CACCB05374ADA4320  SHA256SUMS.txt
+          CC03CCB76416DBB9AA45787B2B23F75CABBEDF755C18800EBA46208C1CFE6F01  发布说明_L114.txt
+          EOF
+          sha256sum -c expected.sha256
+
+      - name: Apply release files
+        run: |
+          set -euo pipefail
+          cp "/tmp/l114/D盘整理工具集_L114.exe" ./
+          cp /tmp/l114/index.html ./index.html
+          cp /tmp/l114/README.md ./README.md
+          cp /tmp/l114/SHA256SUMS.txt ./SHA256SUMS.txt
+          cp "/tmp/l114/发布说明_L114.txt" ./
+          rm -f .github/workflows/sync-l114-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: L114 启动器底部联系/卸载按钮竖排对齐并统一普通样式"
+          git push
+
+      - name: Trigger Pages build
+        run: |
+          curl -fsSL -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
