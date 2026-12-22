@@ -25,16 +25,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/l114
-          echo "download exe"
-          curl -4 -fsSL --connect-timeout 15 --max-time 120 --retry 2 "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/5e77d0a84da54f2d874c2e728dfffe01~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=xzbqfSV0xZUrHq4mu4yeW5ZisKk%3D" -o "/tmp/l114/D盘整理工具集_L114.exe"
-          echo "download index"
-          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/363b8de35d6e487b8f4374c3917324d5~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=Q31lYFRIWhe399N1OG0VZ2MOlW4%3D" -o "/tmp/l114/index.html"
-          echo "download readme"
-          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/7267ae5c3fbf4fbc8dab7067c426aa9b~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=XthIyksyYRSIy%2BwUbQGPmft3vwM%3D" -o "/tmp/l114/README.md"
-          echo "download sums"
-          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/441446ffb60940ffa3de12d525645653~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=HaR0qAz9HjkZ%2FP%2BU6LM3b3qMhLc%3D" -o "/tmp/l114/SHA256SUMS.txt"
-          echo "download notes"
-          curl -4 -fsSL --connect-timeout 15 --max-time 60 --retry 2 "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/fcb75ab5ab03458ba73afc6b41489413~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261222202934037F74170EBDE8127231&rrcfp=935dee89&x-expires=1798547891&x-signature=GTf7Gr116N%2BnaR4KQy9l3Ljq3XU%3D" -o "/tmp/l114/发布说明_L114.txt"
+          curl -fsSL --connect-timeout 20 --max-time 120 --retry 2 "https://paste.c-net.org/ReneeChased" -o "/tmp/l114/D盘整理工具集_L114.exe"
+          curl -fsSL --connect-timeout 20 --max-time 60 --retry 2 "https://paste.c-net.org/HumblyOrder" -o "/tmp/l114/index.html"
+          curl -fsSL --connect-timeout 20 --max-time 60 --retry 2 "https://paste.c-net.org/BurnerBlank" -o "/tmp/l114/README.md"
+          curl -fsSL --connect-timeout 20 --max-time 60 --retry 2 "https://paste.c-net.org/VariousFreshly" -o "/tmp/l114/SHA256SUMS.txt"
+          curl -fsSL --connect-timeout 20 --max-time 60 --retry 2 "https://paste.c-net.org/UsherGuard" -o "/tmp/l114/发布说明_L114.txt"
           ls -l /tmp/l114
 
       - name: Verify SHA-256
