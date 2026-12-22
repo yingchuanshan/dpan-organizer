@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D盘整理工具集 L113 - 发布与下载</title>
+<title>D盘整理工具集 L114 - 发布与下载</title>
 <meta name="author" content="樱川山">
-<meta name="description" content="D盘整理工具集 L113 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行；修复 125% 缩放下装软件记录框底部越出宿主面板的问题，保留主页底部中间联系与卸载入口、窄窗口回退右上角、两行三列页脚、主页一键卸载与 txt 自动换行阅读。">
+<meta name="description" content="D盘整理工具集 L114 发布页：Windows 本地磁盘整理辅助工具，免费、零联网、本地运行；新增启动器版本与 SHA-256 校验入口、六个程序全面自检发布校验段、SHA256SUMS.txt 自动比对与 certutil 核对命令，保留 125% 记录框底部留白修复、底部中间联系与卸载入口、主页一键卸载与 txt 自动换行阅读。">
 <style>
   :root {
     --bg: #f4f8fb;
@@ -73,6 +73,8 @@
   .hash { word-break: break-all; font-size: 13px; color: #21313d; }
   .copy { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 6px 11px; cursor: pointer; color: #344653; font: inherit; font-size: 13px; }
   .copy:hover { border-color: #9cc9d1; color: var(--brand-deep); }
+  .verify-tip { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: #fffdf7; border: 1px solid #eedfbe; color: #6c5424; font-size: 13px; }
+  .verify-tip code { word-break: break-all; color: #4c3a14; }
   main { padding-bottom: 48px; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 21px 22px; box-shadow: 0 8px 26px rgba(15,55,75,.045); }
@@ -103,11 +105,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Windows 本地工具 · L113 发布</div>
+    <div class="eyebrow">Windows 本地工具 · L114 发布</div>
     <h1>D盘整理工具集</h1>
     <p class="lead">一个面向 Windows 10 / 11 的本地磁盘整理辅助工具集：D盘归类、C盘归位、装软件、整理下载夹和内存监控五个独立工具，加一个统一启动器。作者免费发布，程序全程不联网。</p>
     <div class="chips">
-      <span class="chip">版本 L113（1.0.0.113）</span>
+      <span class="chip">版本 L114（1.0.0.114）</span>
       <span class="chip">作者 樱川山</span>
       <span class="chip">发布日期 2026-12-22</span>
       <span class="chip">免费</span>
@@ -119,19 +121,20 @@
 
     <section class="hero-card" aria-label="下载区">
       <div>
-        <h2>下载 D盘整理工具集 L113</h2>
-        <p class="meta">主程序 <strong>D盘整理工具集_L113.exe</strong> · 1,848,584 字节（约 1.76 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
+        <h2>下载 D盘整理工具集 L114</h2>
+        <p class="meta">主程序 <strong>D盘整理工具集_L114.exe</strong> · 1,875,208 字节（约 1.79 MB）<br>适用：Windows 10 / 11（需已安装 .NET Framework 4.8）</p>
         <div class="hash-box">
           <div>
             <div class="hash-label">SHA-256（下载后请核对）</div>
-            <div class="hash" id="sha">95D8C5894102773CF1925160605E298A867400D38F2AFFDE66DD0CC70DCFE502</div>
+            <div class="hash" id="sha">16C3F407A08653A81862EC96BF3729DE31BA837A9E0D3669F78711E956F8E872</div>
           </div>
           <button class="copy" id="copyBtn" type="button">复制</button>
         </div>
+        <div class="verify-tip"><strong>怎么核对：</strong>下载后在命令提示符运行 <code>certutil -hashfile "D盘整理工具集_L114.exe" SHA256</code>；也可以打开启动器，点左下角「查看 SHA-256」；或在各工具【全面自检】末尾的「[发布校验]」段查看当前程序 SHA-256 与本地 SHA256SUMS.txt 比对结果。</div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="./D盘整理工具集_L113.exe" download>下载主程序</a>
-        <a class="btn btn-secondary" href="./发布说明_L113.txt" target="_blank" rel="noopener">发布说明</a>
+        <a class="btn btn-primary" href="./D盘整理工具集_L114.exe" download>下载主程序</a>
+        <a class="btn btn-secondary" href="./发布说明_L114.txt" target="_blank" rel="noopener">发布说明</a>
         <a class="btn btn-secondary" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
       </div>
     </section>
@@ -141,20 +144,19 @@
 <main class="wrap">
   <section class="grid" aria-label="发布内容">
     <article class="card wide">
-      <h3>本次更新（L113）</h3>
+      <h3>本次更新（L114）</h3>
       <ul>
-        <li><strong>修复 125% 缩放下装软件记录框底部越界：</strong>装软件窗口的 FitBody 改为先按宿主面板真实可用高度计算记录框高度，空间不足时把记录框收缩到可用高度并保留与左侧一致的底部留白，不再按 grpPreview.Height / 112f 二次放大最小高度；125% 缩放下记录框底边不再越出宿主面板，真正消除底边被窗体裁切、底部贴边无留白的问题。</li>
-        <li><strong>同步修正窄宽度副标题校验：</strong>D盘归类 的副标题自动缩字号测试同步允许 L112 起约定的 7pt 下限，同时校验测量文字宽度不超过标签宽度、文字不裁切；新增 L113Harness 校验 125% 装软件记录框底部位置与中英文档、发布产物同步。</li>
-        <li><strong>保留 L112 的底部中间按钮布局：</strong>主页底部中间空位仍水平并排【联系作者】与【卸载工具集】，宽 S(92)、间距 S(8)、高度与页脚按钮一致，不压左侧说明文字与右下两行三列按钮；较窄窗口放不下时自动回到右上角主题切换按钮左侧（沿用 L111 位置），任意宽度不重叠、不越界，日夜切换与缩放实时重算；左侧说明区宽窗口最多 S(454)，版权行保持单行。</li>
-        <li><strong>保留主页一键卸载与安全边界：</strong>点击【卸载工具集】先在启动器内弹出安全确认（默认取消），检查五个工具窗口是否仍开着，再以管理员权限（UAC）运行随包卸载脚本；会先把记录和设置备份到桌面（附「卸载说明.txt」）再删本机目录与计划任务，<strong>不会删除或搬回数据盘上已整理、迁移的文件，也不会破坏 C 盘目录链接</strong>；只有工具内的【撤销上次整理】按钮会随卸载消失。备用通道 内存监控\卸载整理工具集.cmd 保留。</li>
-        <li><strong>保留 L110/L111 文本阅读优化：</strong>启动器内【用前须知完整免责声明】【版权与使用许可】【赞助与打赏】等 txt 入口继续用内置只读文本窗口（WrappedTextForm）打开，强制自动换行、仅纵向滚动条、可缩放、按 Esc 关闭；整理下载夹文件预览与五个工具的多行文本框/记录框继续自动换行；随包 9 个 txt 继续保持首行两个全角空格缩进、整行不超过 68 个半角列，入口描述统一为主页底部中间空位（窄窗口自动回到右上角主题切换按钮左侧）。</li>
-        <li><strong>联系作者窗口：</strong>点击【联系作者】打开内置只读窗口，显示作者发布页、GitHub 仓库与【反馈问题】使用路径，并提供【复制联系信息】按钮；全程只在本机显示/复制，不自动打开网页、不联网，不放未确认的私人邮箱（当前未公开邮箱）。</li>
-        <li><strong>保留 L109 拖拽预览修复与全部历史优化：</strong>创建快照后抹掉原窗口 3px 边框并把 <strong>1:1 原尺寸</strong>快照贴齐目标左上角、新增区域底色补齐 + 2px 蓝框，彻底避免内层蓝线、双蓝框和左/上拖拽跳动；保留 L107/L108 分层快照预览窗与布局守卫、L106 的「联系作者 / 作者收款 / 作者发布渠道」口径和卸载不删已整理文件说明、撤销边界修订、L105 的 WS_EX_COMPOSITED 整窗合成与最大化还原修复、L104 最窄 1050px 提示修复、L103 右侧空白修复、L102 卡片白条修复、L101 最终确认与下载夹快捷入口以及 L100 缩放与单盘回退等全部优化。</li>
-        <li><strong>回归、视频与发布同步：</strong>L113Harness 新增 125% 装软件记录框底部位置校验，保留 L112Harness、L111Harness、L110Harness、L109Harness 及全部历史回归；全量回归、成品自检、125% 截图、教学视频与发布说明同步更新到 L113，发布口径继续沿用「未签名直发」。</li>
+        <li><strong>启动器新增「版本与 SHA-256 校验」入口：</strong>主页左下角版本行改为「版本 1.0.0.114 ｜ 副本 ... ｜ 本机 ... ｜ 查看 SHA-256」，点击打开内置只读窗口，实时显示当前版本、程序路径、文件大小、运行时计算的 SHA-256、整包签名（RSA-SHA256）状态、同目录 SHA256SUMS.txt 比对结果、发布页地址和 certutil 核对命令，并提供「复制 SHA-256」按钮；全程只在本机计算/显示，不联网，不做每次启动强制弹窗。</li>
+        <li><strong>六个程序的【全面自检】新增「[发布校验]」段：</strong>启动器在自检末尾显示 [8] 版本与 SHA-256 校验（含整包签名是否通过）；装软件、整理下载夹、D盘归类、C盘归位、内存监控在全面自检末尾显示当前版本、文件大小、自身 SHA-256、内层工具签名说明和本地 SHA256SUMS.txt 比对结果；若发现本地 SHA256SUMS.txt 与当前文件不一致，会计入自检问题并提醒从发布页重新下载。</li>
+        <li><strong>共享校验实现：</strong>新增 src/ReleaseVerify.cs，统一计算运行时 SHA-256、文件大小、SHA256SUMS.txt 解析比对、自检段与校验窗口文案，编译 s0~s5 时一并编入；发布页、发布说明模板与使用说明同步补充 SHA-256、复制按钮、certutil 命令和核对提醒。</li>
+        <li><strong>保留 L113 的 125% 记录框底部留白修复：</strong>装软件窗口 FitBody 继续按宿主真实可用高度计算记录框高度，空间不足时收缩到可用高度并保留与左侧一致的底部留白，不再按 grpPreview.Height / 112f 二次放大最小高度，125% 缩放下记录框底边不越界、不被窗体裁切。</li>
+        <li><strong>保留 L112/L111/L110 布局与文本优化：</strong>主页底部中间空位仍水平并排【联系作者】与红色【卸载工具集】，宽 S(92)、间距 S(8)、高度与页脚按钮一致；较窄窗口放不下时自动回到右上角主题切换按钮左侧，任意宽度不重叠、不越界，日夜切换与缩放实时重算；右下两行三列、左侧说明区与版权行保持不重叠。txt 说明继续用内置只读 WrappedTextForm 自动换行窗口打开，随包 9 个 txt 保持两格缩进与整行不超过 68 个半角列；联系作者窗口、主页一键卸载与安全边界（备份记录和设置到桌面、不删除或搬回已整理/迁移文件、不破坏 C 盘目录链接、撤销按钮随卸载消失）全部保留。</li>
+        <li><strong>保留 L109/L108/L107/L106/L105 及全部历史优化：</strong>拖拽预览先用窗体底色抹掉旧边框，再把 <strong>1:1 原尺寸</strong>快照贴齐目标左上角、新增区域底色补齐 + 2px 蓝框，消除内层蓝线与左/上拖拽跳动；分层快照预览窗、WS_EX_COMPOSITED 整窗合成、最大化还原修复、撤销边界修订、最窄 1050px 提示修复、卡片白条修复、最终确认与下载夹快捷入口、缩放与单盘回退等继续保留。</li>
+        <li><strong>回归、视频与发布同步：</strong>新增 L114Harness 校验共享源码、启动器版本入口与校验窗口、六个程序自检接入、发布页/说明/模板/哈希同步，保留 L113Harness、L112Harness 及全部历史回归；全量回归、成品自检、125% 截图、教学视频与发布说明同步更新到 L114，发布口径继续沿用「未签名直发」。</li>
       </ul>
       <div class="files">
-        <a class="file-link" href="./D盘整理工具集_L113.exe" download>D盘整理工具集_L113.exe</a>
-        <a class="file-link" href="./发布说明_L113.txt" target="_blank" rel="noopener">发布说明_L113.txt</a>
+        <a class="file-link" href="./D盘整理工具集_L114.exe" download>D盘整理工具集_L114.exe</a>
+        <a class="file-link" href="./发布说明_L114.txt" target="_blank" rel="noopener">发布说明_L114.txt</a>
         <a class="file-link" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
       </div>
     </article>
@@ -162,7 +164,7 @@
     <article class="card">
       <h3>首次使用</h3>
       <ul>
-        <li>双击 <strong>D盘整理工具集_L113.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
+        <li>双击 <strong>D盘整理工具集_L114.exe</strong>，首次运行会释放到 <code>%LOCALAPPDATA%\D盘整理工具集\</code>。</li>
         <li>先阅读首次使用须知；D盘归类、C盘归位默认勾选「演练模式」，确认清单后再正式执行；取消演练后开始前还会再弹出一次最终确认。</li>
         <li>重要资料请先备份；删除操作进入回收站，搬移操作可在软件内点「撤销上次整理」（只回滚对应工具自己的最近一批搬移）。</li>
       </ul>
@@ -170,9 +172,9 @@
 
     <article class="card notice wide">
       <h3>未签名说明与首次运行提示</h3>
-      <p>当前 L113 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希，再决定是否运行。</p>
+      <p>当前 L114 版本没有购买商业代码签名证书，Windows 可能显示「未知发布者」或 SmartScreen 提示。这不等于检测到病毒，但请先核对来源和哈希（页面顶部 SHA-256、启动器「查看 SHA-256」、各工具【全面自检】的「[发布校验]」段），再决定是否运行。</p>
       <ol>
-        <li><strong>先核对 SHA-256：</strong>用页面顶部的值核对下载到的 exe；不一致就不要运行。</li>
+        <li><strong>先核对 SHA-256：</strong>用页面顶部展示的 SHA-256 或同版本 SHA256SUMS.txt 核对下载到的 exe，可在命令提示符运行 <code>certutil -hashfile "D盘整理工具集_L114.exe" SHA256</code> 复算，或在启动器左下角点「查看 SHA-256」、各工具【全面自检】的「[发布校验]」段查看；不一致就不要运行。</li>
         <li><strong>遇到 SmartScreen 提示：</strong>确认哈希一致后，点「更多信息」→「仍要运行」。如果不确定来源，直接关闭窗口。</li>
         <li><strong>遇到杀毒软件拦截：</strong>确认来源和哈希后再选择信任或放行；不确定就不要运行。</li>
       </ol>
@@ -207,7 +209,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 樱川山 · D盘整理工具集 L113 · 发布页</span>
+    <span>© 2026 樱川山 · D盘整理工具集 L114 · 发布页</span>
     <span>仅提供发布目录原始 3 个文件，不包含源码、私钥或旧版程序。</span>
   </div>
 </footer>
